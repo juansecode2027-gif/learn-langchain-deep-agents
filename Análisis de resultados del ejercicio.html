@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis de resultados del ejercicio</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --muted:#5b6675; --line:#dfe3ea;
+    --accent:#1f5fbf; --accent-soft:#e8f0fc; --ok:#1c7c4d; --warn:#a15c00; --warn-soft:#fff4e0;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#14181f; --card:#1b212b; --ink:#e7ebf1; --muted:#9aa5b4; --line:#2c3441;
+      --accent:#6ea8ff; --accent-soft:#1d2a40; --ok:#5fd596; --warn:#f0b35a; --warn-soft:#3a2d17;}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Segoe UI",sans-serif}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+  header{margin-bottom:28px}
+  header h1{font-size:2rem;margin:0 0 6px}
+  header p{margin:0;color:var(--muted)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:22px 0;scroll-margin-top:16px}
+  h2{font-size:1.4rem;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+     border-bottom:2px solid var(--accent);padding-bottom:8px}
+  h3{font-size:1.1rem;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;scroll-margin-top:16px}
+  .top{font-size:.78rem;font-weight:600;text-decoration:none;color:var(--accent);background:var(--accent-soft);
+       padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .top:hover{text-decoration:underline}
+  nav#indice{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 26px;scroll-margin-top:16px}
+  nav#indice h2{border:0;padding:0;margin:0 0 8px}
+  nav#indice ol{margin:0;padding-left:22px}
+  nav#indice ol ol{margin:2px 0 6px;font-size:.95rem}
+  nav#indice a{color:var(--accent);text-decoration:none}
+  nav#indice a:hover{text-decoration:underline}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--accent-soft)}
+  code{background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-size:.9em}
+  pre{background:#0f1520;color:#e6edf6;padding:12px 14px;border-radius:8px;overflow:auto;font-size:.88rem}
+  pre code{background:none;padding:0}
+  .nota{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .estado li{list-style:none;margin-left:-20px}
+  .hecho::before{content:"✔ ";color:var(--ok);font-weight:700}
+  .pend::before{content:"☐ ";color:var(--muted);font-weight:700}
+  .vacio{color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<main>
+
+<header id="inicio">
+  <h1>Análisis de resultados del ejercicio</h1>
+  <p>Curso: Introduction to Deep Agents (LangChain Academy) · Academia 2 · Documento vivo: se amplía con lo que se vaya conversando.</p>
+</header>
+
+<nav id="indice">
+  <h2>Índice</h2>
+  <ol>
+    <li><a href="#estado">Estado actual</a></li>
+    <li><a href="#repo">Qué es lo que clonamos</a>
+      <ol>
+        <li><a href="#repo-carpetas">Carpetas y archivos</a></li>
+        <li><a href="#repo-modulos">Módulos del curso (m1 a m6)</a></li>
+      </ol>
+    </li>
+    <li><a href="#agente">Qué es un agente</a></li>
+    <li><a href="#entorno">Piezas del entorno</a>
+      <ol>
+        <li><a href="#python">Python 3.11 a 3.14</a></li>
+        <li><a href="#uv">uv y el entorno virtual</a></li>
+        <li><a href="#env">El archivo .env y las claves</a></li>
+        <li><a href="#seguridad">Reglas de seguridad con las claves</a></li>
+        <li><a href="#verificador">env_utils.py (el verificador)</a></li>
+      </ol>
+    </li>
+    <li><a href="#windows">Particularidad de Windows</a></li>
+    <li><a href="#mcp">.mcp.json y reglas del laboratorio</a></li>
+    <li><a href="#orden">Orden de trabajo recomendado</a></li>
+    <li><a href="#consideraciones">Cosas a tener en cuenta</a></li>
+    <li><a href="#pendientes">Decisiones pendientes</a></li>
+    <li><a href="#registro">Registro de avances</a></li>
+  </ol>
+</nav>
+
+<section id="estado">
+  <h2>1. Estado actual <a class="top" href="#indice">↑ Índice</a></h2>
+  <ul class="estado">
+    <li class="hecho">Se borró el clon duplicado <code>C:\Users\juans\Proyectos\lca-deepagents</code> (estaba limpio, sin cambios locales).</li>
+    <li class="hecho">Se clonó <code>langchain-ai/lca-deepagents</code> (<code>--depth 1</code>) en esta carpeta.</li>
+    <li class="pend">Añadir la estructura de <code>PLANTILLA/</code> del laboratorio sin pisar el <code>.mcp.json</code> del repo.</li>
+    <li class="pend">Instalar <code>uv</code> y ejecutar <code>uv sync</code>.</li>
+    <li class="pend">Crear <code>python/.env</code> con las claves.</li>
+    <li class="pend">Correr <code>uv run python env_utils.py</code> hasta que todo salga en verde.</li>
+  </ul>
+</section>
+
+<section id="repo">
+  <h2>2. Qué es lo que clonamos <a class="top" href="#indice">↑ Índice</a></h2>
+  <p>Un repositorio de GitHub es una carpeta de código con su historial. El curso lo publica para que sigas las lecciones con código que ya funciona.</p>
+
+  <h3 id="repo-carpetas">2.1 Carpetas y archivos <a class="top" href="#indice">↑ Índice</a></h3>
+  <table>
+    <tr><th>Elemento</th><th>Para qué sirve</th></tr>
+    <tr><td><code>python/</code></td><td>Donde se trabaja. Código del curso en Python.</td></tr>
+    <tr><td><code>typescript/</code></td><td>Lo mismo en TypeScript. Se puede ignorar.</td></tr>
+    <tr><td><code>thinkific/</code></td><td>Textos fuente de las lecciones; ya se leen en la plataforma.</td></tr>
+    <tr><td><code>agent-chat-ui/</code></td><td>Interfaz de chat web, solo para la lección 5.5.</td></tr>
+    <tr><td><code>.mcp.json</code></td><td>Conecta al asistente con la documentación oficial de LangChain.</td></tr>
+    <tr><td><code>.git</code></td><td>Historial del repo; permite <code>git pull</code> si el curso se actualiza.</td></tr>
+  </table>
+
+  <h3 id="repo-modulos">2.2 Módulos del curso (m1 a m6) <a class="top" href="#indice">↑ Índice</a></h3>
+  <p>Dentro de <code>python/</code> hay una carpeta por unidad. Cada lección trae dos versiones: <code>*_homework.py</code> (ejercicio con huecos) y <code>*_homework_filled.py</code> (solución). Primero se hace el ejercicio y luego se compara.</p>
+</section>
+
+<section id="agente">
+  <h2>3. Qué es un agente <a class="top" href="#indice">↑ Índice</a></h2>
+  <p>Un modelo de lenguaje (Claude, GPT) solo recibe texto y devuelve texto. Un <strong>agente</strong> es ese modelo dentro de un bucle con herramientas: pide ejecutar una acción (consultar una base de datos, buscar en la web), recibe el resultado y decide el siguiente paso hasta terminar.</p>
+  <p>Un <strong>deep agent</strong> está preparado para tareas largas: añade planificación, sistema de archivos virtual, subagentes y memoria. La librería es <code>deepagents</code>, construida sobre LangChain y LangGraph.</p>
+</section>
+
+<section id="entorno">
+  <h2>4. Piezas del entorno <a class="top" href="#indice">↑ Índice</a></h2>
+
+  <h3 id="python">4.1 Python 3.11 a 3.14 <a class="top" href="#indice">↑ Índice</a></h3>
+  <p>Es el lenguaje. El proyecto exige esas versiones porque las librerías están probadas con ellas.</p>
+
+  <h3 id="uv">4.2 uv y el entorno virtual <a class="top" href="#indice">↑ Índice</a></h3>
+  <p><code>uv</code> es el gestor de paquetes. Instala las librerías de <code>pyproject.toml</code> (<code>deepagents==0.7.0</code>, <code>langchain</code>, <code>langgraph</code>, etc.) en las versiones exactas fijadas por <code>uv.lock</code>, para que lo que funciona aquí funcione en cualquier máquina.</p>
+  <pre><code>cd python
+uv sync</code></pre>
+  <p>También crea <code>.venv</code>, un entorno virtual: una carpeta aislada para que estas librerías no se mezclen con las de otros proyectos. Por eso los comandos se ejecutan con <code>uv run ...</code>.</p>
+
+  <h3 id="env">4.3 El archivo .env y las claves <a class="top" href="#indice">↑ Índice</a></h3>
+  <p>Guarda las claves secretas (contraseñas para servicios de terceros). Se crea copiando <code>.env.example</code>. El video lo anuncia: "con servicios de terceros necesitaremos un archivo de entorno".</p>
+  <table>
+    <tr><th>Variable</th><th>Uso</th><th>Obligatoria</th></tr>
+    <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Permite usar Claude, el cerebro de los agentes. Se obtiene en console.anthropic.com. <strong>Cuesta dinero por uso.</strong></td><td>Sí</td></tr>
+    <tr><td><code>LANGSMITH_API_KEY</code></td><td>Tracing: LangSmith graba paso a paso lo que hizo el agente. Clave para depurar.</td><td>Recomendada</td></tr>
+    <tr><td><code>TAVILY_API_KEY</code></td><td>Buscador web para los módulos 4 y 5.</td><td>No</td></tr>
+    <tr><td><code>OPENROUTER_API_KEY</code>, <code>GITHUB_CLIENT_ID</code>…</td><td>Lecciones puntuales.</td><td>No</td></tr>
+  </table>
+
+  <h3 id="seguridad">4.4 Reglas de seguridad con las claves <a class="top" href="#indice">↑ Índice</a></h3>
+  <div class="nota">
+    <ul>
+      <li>Nunca subir <code>.env</code> a GitHub ni pegarlo en chats (el repo ya lo ignora con <code>.gitignore</code>).</li>
+      <li>Quien tenga la clave puede gastar tu dinero.</li>
+      <li>Conviene fijar un límite de gasto en la consola de Anthropic.</li>
+    </ul>
+  </div>
+
+  <h3 id="verificador">4.5 env_utils.py (el verificador) <a class="top" href="#indice">↑ Índice</a></h3>
+  <p>Comprueba la versión de Python, que las librerías estén instaladas y que las claves existan (las muestra enmascaradas). Se corre antes de cualquier lección:</p>
+  <pre><code>uv run python env_utils.py</code></pre>
+</section>
+
+<section id="windows">
+  <h2>5. Particularidad de Windows <a class="top" href="#indice">↑ Índice</a></h2>
+  <p>El README indica que en Windows el curso se soporta mediante WSL (un Linux dentro de Windows), porque muchos scripts asumen un entorno tipo Linux.</p>
+  <ul>
+    <li><strong>Opción A:</strong> instalar WSL y trabajar desde ahí (oficial, menos sorpresas).</li>
+    <li><strong>Opción B:</strong> probar directo en PowerShell (puede funcionar; si falla, Windows es el primer sospechoso).</li>
+  </ul>
+  <p>La ruta de esta carpeta es larga y con espacios y guiones, lo que a veces rompe herramientas. En WSL la ruta pasa a ser <code>/mnt/c/...</code>.</p>
+</section>
+
+<section id="mcp">
+  <h2>6. .mcp.json y reglas del laboratorio <a class="top" href="#indice">↑ Índice</a></h2>
+  <p>MCP (Model Context Protocol) es un estándar para conectar un asistente de IA con herramientas externas. El <code>.mcp.json</code> del repo le da a Claude Code acceso a la documentación oficial de LangChain (<code>https://docs.langchain.com/mcp</code>).</p>
+  <p>El <code>CLAUDE.md</code> del laboratorio pide que cada proyecto tenga la estructura completa de <code>PLANTILLA/</code> (<code>CLAUDE.md</code>, <code>NOTAS.md</code>, <code>DECISIONES.md</code>, <code>.claude/</code>, <code>scripts/</code>, <code>agentes-sdk/</code>) y que cada proyecto sea su propia raíz. Al añadirla hay que no pisar el <code>.mcp.json</code> del repo.</p>
+</section>
+
+<section id="orden">
+  <h2>7. Orden de trabajo recomendado <a class="top" href="#indice">↑ Índice</a></h2>
+  <ol>
+    <li>Instalar <code>uv</code>.</li>
+    <li><code>cd python</code> y <code>uv sync</code>.</li>
+    <li>Copiar <code>.env.example</code> a <code>.env</code> y poner las claves (las pone el usuario).</li>
+    <li><code>uv run python env_utils.py</code> hasta que todo salga en verde.</li>
+    <li><strong>m1:</strong> agente simple, herramientas, MCP, memoria y aprobación humana.</li>
+    <li><strong>m2:</strong> bases de datos y sandbox.</li>
+    <li><strong>m3:</strong> resumen, skills y memoria.</li>
+    <li><strong>m4:</strong> investigación y redacción.</li>
+    <li><strong>m5:</strong> agentes remotos y la UI.</li>
+    <li><strong>m6:</strong> despliegue.</li>
+  </ol>
+</section>
+
+<section id="consideraciones">
+  <h2>8. Cosas a tener en cuenta <a class="top" href="#indice">↑ Índice</a></h2>
+  <ul>
+    <li><strong>Costos:</strong> cada ejecución consume tokens de pago; probar con preguntas cortas.</li>
+    <li><strong>Versiones fijas:</strong> el curso usa <code>deepagents==0.7.0</code>; no actualizar librerías por cuenta propia.</li>
+    <li><strong>Actualizaciones del curso:</strong> <code>git pull</code> y luego <code>uv sync</code>.</li>
+    <li><strong>Trabajo propio:</strong> un <code>git pull</code> futuro puede chocar con cambios hechos en los <code>*_homework.py</code>; considerar trabajar sobre copias.</li>
+  </ul>
+</section>
+
+<section id="pendientes">
+  <h2>9. Decisiones pendientes <a class="top" href="#indice">↑ Índice</a></h2>
+  <ul>
+    <li>WSL o PowerShell.</li>
+    <li>Añadir o no la estructura de <code>PLANTILLA/</code> sobre el repo.</li>
+    <li>Crear el <code>.env</code> con las claves propias.</li>
+  </ul>
+</section>
+
+<section id="registro">
+  <h2>10. Registro de avances <a class="top" href="#indice">↑ Índice</a></h2>
+  <p class="vacio">Aquí se irá añadiendo, en orden, lo que se vaya indicando.</p>
+</section>
+
+</main>
+</body>
+</html>
