@@ -23,8 +23,8 @@ $env:PYTHONUTF8='1'; uv run ./m1/ARCHIVO.py
 | # | Lección | Laboratorio | Tarea | Estado |
 |---|---|---|---|---|
 | 1 | m1.2 Running a Deep Agent | `m1/m1.2_scratch_agent.py` (copia: `mis_ejercicios/m1.2_copia.py`) | — | ☑ hecho: 2 mensajes (HumanMessage + AIMessage); `.text` = string, `.content` = lista de bloques |
-| 2 | m1.3 Models | `models.py` (leer y cambiar de modelo) | — | ☐ |
-| 3 | m1.4 System Prompt | `m1/m1.4_scratch_agent_butler.py` (+ `_extra_posh`) | `m1.4_homework.py` | ☐ |
+| 2 | m1.3 Models | `models.py` (copia: `mis_ejercicios/m1.3_comparar_modelos.py`, Haiku vs Sonnet) | — | ☑ hecho: Sonnet respondió más largo (552 vs 367 tokens de salida); tiempo similar (1 sola medición); tokens de entrada distintos (3,517 vs 3,247), Sonnet 5.5 no tiene perfil propio en deepagents 0.7 — causa exacta sin verificar |
+| 3 | m1.4 System Prompt | `m1/m1.4_scratch_agent_butler.py` (+ `_extra_posh`) | `m1.4_homework.py` | ◐ A y B hechas (prompt propio de AI engineer + caché 4,497 tokens leídos en la 2.ª llamada); falta C |
 | 4 | m1.5 Tools | `m1.5_first_tool.py`, `m1.5_scratch_agent_tools.py` (SQL) | `m1.5_homework.py` | ☐ |
 | 5 | m1.6 MCP | `m1.6_agent_mcp.py`, `m1.6_agent_local_mcp.py`, `m1.6_dice_server.py` | `m1.6_homework.py` | ☐ |
 | 6 | m1.7 Messages/Threads/Checkpointers | `m1.7_messages_threads_checkpointers.py` | `m1.7_homework.py` | ☑ lab hecho (copia en `mis_ejercicios/`) |
@@ -53,5 +53,32 @@ $env:PYTHONUTF8='1'; uv run ./m1/ARCHIVO.py
 5. Si algo falla: `Failed to spawn` = carpeta equivocada (usa `cd python`); `ModuleNotFoundError` = no usaste `uv run`.
 
 **Criterio de éxito:** ves la respuesta del modelo y sabes explicar qué es `result`.
+
+## Ejercicio 3 — m1.4: el system prompt
+
+**Objetivo:** controlar al agente con instrucciones de texto (`system_prompt`), sin tocar el modelo ni el código.
+
+Tiene 3 partes:
+
+| Parte | Archivo | Qué haces | Qué observas |
+|---|---|---|---|
+| A. Lab 1: personas | copia `mis_ejercicios/m1.4_lab1_personas.py` | Cambiar el mayordomo por pirata, vaquero o Shakespeare | Cambia la VOZ; en LangSmith cambia el `system_message` |
+| B. Lab 2: caché | `m1/m1.4_scratch_agent_butler_extra_posh.py` (se ejecuta sin editar) | Ejecutarlo 2 veces seguidas | La 2.ª vez `cache_read` > 0 en el trace |
+| C. Tarea | copia de `m1.4_homework.py` | Limitar el agente a UN tema y que rechace lo demás | ¿El rechazo se cumple de verdad? |
+
+Diferencia clave: A cambia **cómo habla**; C cambia **de qué acepta hablar**.
+
+### Resultados
+
+- **A ☑** — Prompt propio de "AI engineer" en `m1.4_lab1_personas.py`, con checkpointer + `thread_id` (conversación de varios turnos) y `recursion_limit: 40`.
+- **B ☑** — Se hizo con TU prompt (`m1.4_cache_mi_prompt.py`), no con el del mayordomo. Dos llamadas idénticas con Haiku:
+
+| Llamada | Tokens de entrada | cache_creation | cache_read |
+|---|---|---|---|
+| 1 | 4,500 | 4,497 | 0 |
+| 2 | 4,500 | 0 | 4,497 |
+
+  Lectura: la 1.ª llamada **escribe** el prefijo (system prompt + herramientas) en caché; la 2.ª lo **lee**. Solo 3 tokens (la pregunta) se procesan "nuevos". Los tokens leídos de caché se cobran mucho más barato.
+- **C ☐** — pendiente.
 
 (Los siguientes ejercicios se van detallando uno por uno, a medida que llegamos a ellos.)

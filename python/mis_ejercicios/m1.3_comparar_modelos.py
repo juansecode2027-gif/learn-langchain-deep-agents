@@ -10,7 +10,7 @@ from deepagents import create_deep_agent
 from models import model, strong_model
 
 # Cambia la pregunta si quieres (mantén las comillas).
-pregunta = "What is an LLM?"
+pregunta = "Tengo 3 cajas. Una dice 'manzanas', otra 'naranjas' y otra 'mezcla'. TODAS las etiquetas están mal. Puedo sacar una sola fruta de una sola caja, sin mirar dentro. ¿De qué caja la saco y cómo deduzco el contenido de las tres? Responde en máximo 6 líneas."
 
 for nombre, llm in (("Haiku (model)", model), ("Sonnet (strong_model)", strong_model)):
     agent = create_deep_agent(model=llm)
