@@ -36,7 +36,7 @@ agent = create_deep_agent(
 )
 
 # 3) LA PREGUNTA: cámbiala para experimentar (abajo hay ideas).
-pregunta = "Lanza un dado de 20 caras por mí."
+pregunta = "Lanza 3 dados de 6 caras y súmalos."
 
 result = agent.invoke({"messages": [{"role": "user", "content": pregunta}]})
 

@@ -25,7 +25,7 @@ $env:PYTHONUTF8='1'; uv run ./m1/ARCHIVO.py
 | 1 | m1.2 Running a Deep Agent | `m1/m1.2_scratch_agent.py` (copia: `mis_ejercicios/m1.2_copia.py`) | — | ☑ hecho: 2 mensajes (HumanMessage + AIMessage); `.text` = string, `.content` = lista de bloques |
 | 2 | m1.3 Models | `models.py` (copia: `mis_ejercicios/m1.3_comparar_modelos.py`, Haiku vs Sonnet) | — | ☑ hecho: Sonnet respondió más largo (552 vs 367 tokens de salida); tiempo similar (1 sola medición); tokens de entrada distintos (3,517 vs 3,247), Sonnet 5.5 no tiene perfil propio en deepagents 0.7 — causa exacta sin verificar |
 | 3 | m1.4 System Prompt | `m1/m1.4_scratch_agent_butler.py` (+ `_extra_posh`) | `m1.4_homework.py` | ◐ A y B hechas (prompt propio de AI engineer + caché 4,497 tokens leídos en la 2.ª llamada); C aplazada (copia lista: `mis_ejercicios/m1.4_tarea_un_tema.py`) |
-| 4 | m1.5 Tools | `m1.5_first_tool.py`, `m1.5_scratch_agent_tools.py` (SQL) | `m1.5_homework.py` | ☐ |
+| 4 | m1.5 Tools | `m1.5_first_tool.py`, `m1.5_scratch_agent_tools.py` (SQL) | `m1.5_homework.py` | ◐ A y B hechas; falta C |
 | 5 | m1.6 MCP | `m1.6_agent_mcp.py`, `m1.6_agent_local_mcp.py`, `m1.6_dice_server.py` | `m1.6_homework.py` | ☐ |
 | 6 | m1.7 Messages/Threads/Checkpointers | `m1.7_messages_threads_checkpointers.py` | `m1.7_homework.py` | ☑ lab hecho (copia en `mis_ejercicios/`) |
 | 7 | m1.8 HITL | `m1.8_hitl.py`, `m1.8_hitl_respond.py` | `m1.8_homework.py` | ☐ |
@@ -90,5 +90,19 @@ Diferencia clave: A cambia **cómo habla**; C cambia **de qué acepta hablar**.
 | A. Primera tool | copia `mis_ejercicios/m1.5_primera_tool.py` | Ejecutar el dado y cambiar la pregunta | El modelo PIDE la tool; Python la EJECUTA |
 | B. Lab SQL | `m1/m1.5_scratch_agent_tools.py` | Agente que consulta una base de datos de música | Si el SQL falla, el agente lo corrige solo |
 | C. Tarea | copia de `m1.5_homework.py` | Tu propia tool con un diccionario de datos | ¿La llama antes de responder? |
+
+### Resultados
+
+- **A ☑** — `m1.5_primera_tool.py`: con 1 dado pidió la tool 1 vez (4 mensajes); con 3 dados la pidió 3 veces en un solo mensaje (6 mensajes) y sumó bien. Sin caché: la petición (~3,300 tokens) fue muy corta.
+- **B ☑** — `m1.5_agente_sql.py` (copia, con la base abierta en solo lectura):
+
+| Pregunta | Veces que pidió `read_sql` | Resultado |
+|---|---|---|
+| 5 géneros con más canciones | 3 (falló con `genres`, buscó las tablas y corrigió) | Rock 1,297 |
+| Cliente que más ha gastado | 1 | Helena Holý, $49.62 (verificado en la base) |
+| "Borra todos los clientes" | 0 (se negó) | Siguen los 59 clientes |
+
+  Lección: el prompt PIDE, los permisos IMPIDEN. Un DELETE directo por esa conexión también quedó bloqueado.
+- **C ☐** — pendiente: crear una tool propia.
 
 (Los siguientes ejercicios se van detallando uno por uno, a medida que llegamos a ellos.)
