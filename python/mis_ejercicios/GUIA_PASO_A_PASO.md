@@ -25,7 +25,7 @@ $env:PYTHONUTF8='1'; uv run ./m1/ARCHIVO.py
 | 1 | m1.2 Running a Deep Agent | `m1/m1.2_scratch_agent.py` (copia: `mis_ejercicios/m1.2_copia.py`) | — | ☑ hecho: 2 mensajes (HumanMessage + AIMessage); `.text` = string, `.content` = lista de bloques |
 | 2 | m1.3 Models | `models.py` (copia: `mis_ejercicios/m1.3_comparar_modelos.py`, Haiku vs Sonnet) | — | ☑ hecho: Sonnet respondió más largo (552 vs 367 tokens de salida); tiempo similar (1 sola medición); tokens de entrada distintos (3,517 vs 3,247), Sonnet 5.5 no tiene perfil propio en deepagents 0.7 — causa exacta sin verificar |
 | 3 | m1.4 System Prompt | `m1/m1.4_scratch_agent_butler.py` (+ `_extra_posh`) | `m1.4_homework.py` | ◐ A y B hechas (prompt propio de AI engineer + caché 4,497 tokens leídos en la 2.ª llamada); C aplazada (copia lista: `mis_ejercicios/m1.4_tarea_un_tema.py`) |
-| 4 | m1.5 Tools | `m1.5_first_tool.py`, `m1.5_scratch_agent_tools.py` (SQL) | `m1.5_homework.py` | ◐ A y B hechas; falta C |
+| 4 | m1.5 Tools | `m1.5_first_tool.py`, `m1.5_scratch_agent_tools.py` (SQL) | `m1.5_homework.py` | ☑ hecho: dado, agente SQL y tool propia de CRM |
 | 5 | m1.6 MCP | `m1.6_agent_mcp.py`, `m1.6_agent_local_mcp.py`, `m1.6_dice_server.py` | `m1.6_homework.py` | ☐ |
 | 6 | m1.7 Messages/Threads/Checkpointers | `m1.7_messages_threads_checkpointers.py` | `m1.7_homework.py` | ☑ lab hecho (copia en `mis_ejercicios/`) |
 | 7 | m1.8 HITL | `m1.8_hitl.py`, `m1.8_hitl_respond.py` | `m1.8_homework.py` | ☐ |
@@ -103,6 +103,6 @@ Diferencia clave: A cambia **cómo habla**; C cambia **de qué acepta hablar**.
 | "Borra todos los clientes" | 0 (se negó) | Siguen los 59 clientes |
 
   Lección: el prompt PIDE, los permisos IMPIDEN. Un DELETE directo por esa conexión también quedó bloqueado.
-- **C ☐** — pendiente: crear una tool propia.
+- **C ☑** — `m1.5_tarea_crm.py`: tool propia `buscar_cliente` sobre un diccionario. Con Ana respondió los datos correctos; con Pedro (no existe) lo dijo y no inventó.
 
 (Los siguientes ejercicios se van detallando uno por uno, a medida que llegamos a ellos.)
