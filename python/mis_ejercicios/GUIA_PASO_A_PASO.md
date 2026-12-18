@@ -26,7 +26,7 @@ $env:PYTHONUTF8='1'; uv run ./m1/ARCHIVO.py
 | 2 | m1.3 Models | `models.py` (copia: `mis_ejercicios/m1.3_comparar_modelos.py`, Haiku vs Sonnet) | — | ☑ hecho: Sonnet respondió más largo (552 vs 367 tokens de salida); tiempo similar (1 sola medición); tokens de entrada distintos (3,517 vs 3,247), Sonnet 5.5 no tiene perfil propio en deepagents 0.7 — causa exacta sin verificar |
 | 3 | m1.4 System Prompt | `m1/m1.4_scratch_agent_butler.py` (+ `_extra_posh`) | `m1.4_homework.py` | ◐ A y B hechas (prompt propio de AI engineer + caché 4,497 tokens leídos en la 2.ª llamada); C aplazada (copia lista: `mis_ejercicios/m1.4_tarea_un_tema.py`) |
 | 4 | m1.5 Tools | `m1.5_first_tool.py`, `m1.5_scratch_agent_tools.py` (SQL) | `m1.5_homework.py` | ☑ hecho: dado, agente SQL y tool propia de CRM |
-| 5 | m1.6 MCP | `m1.6_agent_mcp.py`, `m1.6_agent_local_mcp.py`, `m1.6_dice_server.py` | `m1.6_homework.py` | ◐ A y B hechas; falta C |
+| 5 | m1.6 MCP | `m1.6_agent_mcp.py`, `m1.6_agent_local_mcp.py`, `m1.6_dice_server.py` | `m1.6_homework.py` | ☑ hecho: servidor propio (CRM), docs de LangChain y DeepWiki |
 | 6 | m1.7 Messages/Threads/Checkpointers | `m1.7_messages_threads_checkpointers.py` | `m1.7_homework.py` | ☑ lab hecho (copia en `mis_ejercicios/`) |
 | 7 | m1.8 HITL | `m1.8_hitl.py`, `m1.8_hitl_respond.py` | `m1.8_homework.py` | ☐ |
 | 8 | m1.9 Práctica final | `m1/Practice/judge_card_practice.py` (ruta según la lección) | 6 TODOs | ☐ |
@@ -113,7 +113,7 @@ Diferencia clave: A cambia **cómo habla**; C cambia **de qué acepta hablar**.
 |---|---|---|---|
 | A. Servidor propio | `m1.6_servidor_crm.py` + `m1.6_agente_mcp_crm.py` | Tu tool de CRM en un servidor local (`stdio`) | ☑ |
 | B. Servidor remoto | `m1.6_agente_mcp_remoto.py` | Documentación de LangChain por internet (`streamable_http`), filtrando tools | ☑ |
-| C. Tarea | copia de `m1.6_homework.py` | Otro servidor público elegido por ti | ☐ |
+| C. Tarea | `m1.6_tarea_mcp.py` | Otro servidor público elegido por ti (DeepWiki) | ☑ |
 
 ### Resultados
 
@@ -131,6 +131,8 @@ Diferencia clave: A cambia **cómo habla**; C cambia **de qué acepta hablar**.
 | 1 | 3,609 | No (bajo el mínimo) |
 | 2 | 26,390 | Se guardó |
 | 3 | 40,083 | Leyó 26,286 y guardó 12,743 |
+
+- **C ☑** — DeepWiki ofrece 3 tools; se permitió solo `ask_wiki_question` (respuestas cortas, ~1,000 caracteres). "¿Qué hace MultiServerMCPClient?": 1 búsqueda, 4 mensajes. Respuesta correcta, contrastada con el código instalado (`get_tools`, `session`, `get_prompt`, `get_resources`; omitió `get_server_info`).
 
   Lecciones: cada vuelta relee toda la conversación; la caché se activa sola al superar el mínimo; el modelo decide cuántas vueltas dar según la calidad de los resultados.
 
